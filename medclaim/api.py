@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from medclaim.billing.history import get_statement_history
 from medclaim.billing.render_legacy import render_statement_legacy
 from medclaim.billing.statement import build_statement
+from medclaim.billing.statement_csv import render_statement_csv
 
 app = FastAPI(title="med-claim-lite", version="0.1.0")
 
@@ -48,6 +49,19 @@ def patient_statement(patient_id: str) -> StatementOut:
             )
             for ln in stmt.lines
         ],
+    )
+
+
+@app.get("/patients/{patient_id}/statement.csv")
+def patient_statement_csv(patient_id: str) -> Response:
+    """Export the current statement as a CSV download."""
+    return Response(
+        content=render_statement_csv(build_statement(patient_id)),
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": 'attachment; filename="statement.csv"',
+            "Cache-Control": "no-store",
+        },
     )
 
 
