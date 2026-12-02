@@ -26,6 +26,13 @@ make run                             # serve the API at http://localhost:8000
 time. `make test` seeds a database and runs pytest; the full suite is green and
 runs in a few seconds.
 
+The current patient statement can be downloaded from
+`GET /patients/{patient_id}/statement.csv`. The CSV contains one row per
+active claim and a final totals row, with amounts formatted in dollars.
+As with the JSON statement, an unknown patient produces an empty statement.
+Text beginning with a spreadsheet formula character is prefixed with an
+apostrophe for safe spreadsheet use.
+
 ## Layout
 
 ```
