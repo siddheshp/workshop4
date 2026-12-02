@@ -33,6 +33,19 @@ As with the JSON statement, an unknown patient produces an empty statement.
 Text beginning with a spreadsheet formula character is prefixed with an
 apostrophe for safe spreadsheet use.
 
+With the API running at `http://localhost:8000` (start it with `make run`),
+use `curl` to print a patient's statement CSV in the terminal:
+
+```bash
+curl http://localhost:8000/patients/P-2001/statement.csv
+```
+
+To save the CSV to a file instead:
+
+```bash
+curl -o statement.csv http://localhost:8000/patients/P-2001/statement.csv
+```
+
 ## Layout
 
 ```
